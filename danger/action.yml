@@ -38,12 +38,12 @@ runs:
         DOCS_URL="https://docs.stepsecurity.io/actions/stepsecurity-maintained-actions"
 
         echo ""
-        echo -e "\033[1;36mStepSecurity Maintained Action\033[0m"
+        echo -e "[1;36mStepSecurity Maintained Action[0m"
         echo "Secure drop-in replacement for $UPSTREAM"
         if [ "$REPO_PRIVATE" = "false" ]; then
-          echo -e "\033[32m✓ Free for public repositories\033[0m"
+          echo -e "[32m✓ Free for public repositories[0m"
         fi
-        echo -e "\033[36mLearn more:\033[0m $DOCS_URL"
+        echo -e "[36mLearn more:[0m $DOCS_URL"
         echo ""
 
         if [ "$REPO_PRIVATE" != "false" ]; then
@@ -66,8 +66,8 @@ runs:
           if [ $CURL_EXIT_CODE -ne 0 ]; then
             echo "Timeout or API not reachable. Continuing to next step."
           elif [ "$RESPONSE" = "403" ]; then
-            echo -e "::error::\033[1;31mThis action requires a StepSecurity subscription for private repositories.\033[0m"
-            echo -e "::error::\033[31mLearn how to enable a subscription: $DOCS_URL\033[0m"
+            echo -e "::error::[1;31mThis action requires a StepSecurity subscription for private repositories.[0m"
+            echo -e "::error::[31mLearn how to enable a subscription: $DOCS_URL[0m"
             exit 1
           fi
         fi
@@ -83,25 +83,25 @@ runs:
     # Read the Danger version from the properties file
     - name: Get Danger version
       id: config
-      shell: pwsh
-      run: Get-Content '${{ github.action_path }}/danger.properties' | Tee-Object $env:GITHUB_OUTPUT -Append
+      shell: bash
+      run: tee -a "$GITHUB_OUTPUT" < '${{ github.action_path }}/danger.properties'
 
     # Validate extra-install-packages to prevent code injection
     - name: Validate package names
       if: ${{ inputs.extra-install-packages }}
-      shell: pwsh
+      shell: bash
       env:
         EXTRA_INSTALL_PACKAGES: ${{ inputs.extra-install-packages }}
       run: |
         # Validate against Debian package naming rules: must start with alphanumeric,
         # contain only lowercase letters, digits, hyphens, plus signs, periods
         # Package names cannot start with hyphen or period, and must be reasonable length
-        foreach ($pkg in $env:EXTRA_INSTALL_PACKAGES -split '\s+') {
-          if ($pkg -notmatch '^[a-z0-9][a-z0-9.+-]{0,100}$') {
-            Write-Host "::error::Invalid package name '$pkg'. Debian packages must start with lowercase letter or digit and contain only lowercase letters, digits, hyphens, periods, and plus signs."
+        for pkg in $EXTRA_INSTALL_PACKAGES; do
+          if ! echo "$pkg" | grep -qE '^[a-z0-9][a-z0-9.+-]{0,100}$'; then
+            echo "::error::Invalid package name '$pkg'. Debian packages must start with lowercase letter or digit and contain only lowercase letters, digits, hyphens, periods, and plus signs."
             exit 1
-          }
-        }
+          fi
+        done
 
     # Using a pre-built docker image in GitHub container registry instead of NPM to reduce possible attack vectors.
     - name: Setup container
