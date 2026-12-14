@@ -116,7 +116,7 @@ runs:
       shell: bash
 
     - name: Cancel Previous Runs
-      uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66 # 0.13.1 // update as we merge
+      uses: step-security/styfle-cancel-workflow-action@main # will pin as release
       with:
         access_token: ${{ github.token }}
 
