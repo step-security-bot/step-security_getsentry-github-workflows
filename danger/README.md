@@ -51,15 +51,6 @@ jobs:
 
 * `outcome`: Whether the Danger run finished successfully. Possible values are `success`, `failure`, `cancelled`, or `skipped`.
 
-## Migration from v2 Reusable Workflow
-
-If you're migrating from the v2 reusable workflow, see the [changelog migration guide](../CHANGELOG.md#unreleased) for detailed examples.
-
-Key changes:
-- Add `runs-on` to specify the runner
-- No need for explicit `actions/checkout` step (handled internally)
-- Optional `api-token` input (defaults to `github.token`)
-
 ## Rules
 
 The Danger action runs the following checks:

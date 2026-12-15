@@ -4,13 +4,13 @@
 
 ### Breaking Changes
 
-Updater and Danger reusable workflows are now composite actions ([#114](https://github.com/getsentry/github-workflows/pull/114))
+Updater and Danger reusable workflows are now composite actions ([#114](https://github.com/step-security/getsentry-github-workflows/pull/114))
 
 To update your existing Updater workflows:
 ```yaml
 ### Before
   native:
-    uses: getsentry/github-workflows/.github/workflows/updater.yml@v2
+    uses: step-security/getsentry-github-workflows/.github/workflows/updater.yml@v2
     with:
       path: scripts/update-sentry-native-ndk.sh
       name: Native SDK
@@ -22,7 +22,7 @@ To update your existing Updater workflows:
   native:
     runs-on: ubuntu-latest
     steps:
-      - uses: getsentry/github-workflows/updater@v3
+      - uses: step-security/getsentry-github-workflows/updater@v3
         with:
           path: scripts/update-sentry-native-ndk.sh
           name: Native SDK
@@ -33,13 +33,13 @@ To update your existing Danger workflows:
 ```yaml
 ### Before
   danger:
-    uses: getsentry/github-workflows/.github/workflows/danger.yml@v2
+    uses: step-security/getsentry-github-workflows/.github/workflows/danger.yml@v2
 
 ### After
   danger:
     runs-on: ubuntu-latest
     steps:
-      - uses: getsentry/github-workflows/danger@v3
+      - uses: step-security/getsentry-github-workflows/danger@v3
 ```
 
 ### Dependencies
